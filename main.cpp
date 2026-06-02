@@ -66,7 +66,7 @@ int main() {
 
         for (int size : tableSizes) {
 
-            if (scen == 2 && size > 50000) {
+            if (scen == 2 && size > 500000) { 
                 cout << "Pominieto N=" << size << " (Zbyt dlugi czas oczekiwania dla O(N^2))\n";
                 continue; 
             }
