@@ -6,7 +6,7 @@ struct Node{
     Node(int val) : data(val), next(nullptr){}
 };
 
-class Separate_chaining{
+class Separate_chaining {
 private:
     int capacity;
     Node** table;
@@ -20,7 +20,7 @@ public:
         table = new Node*[capacity]();
     }
 
-    ~Separate_chaining(){
+    ~Separate_chaining() {
         for(int i = 0; i < capacity; i++){
             Node* curr = table[i];
             while(curr){
@@ -32,14 +32,14 @@ public:
         delete[] table;
     }
 
-    void insert(int key){
+    void insert(int key) {
         int idx = hashing_0(key);
         Node* newNode = new Node(key);
         newNode->next = table[idx];
         table[idx] = newNode;
     }
 
-    bool remove(int key){
+    bool remove(int key) {
         int idx = hashing_0(key);
         Node *curr = table[idx], *prev = nullptr;
         while(curr){
@@ -66,7 +66,7 @@ public:
     }
 };
 
-class Two_choice{
+class Two_choice {
 private:
     int capacity;
     Node** table;
@@ -85,7 +85,7 @@ public:
         sizes = new int[capacity]();
     }
 
-    ~Two_choice(){
+    ~Two_choice() {
         for(int i = 0; i < capacity; i++){
             Node* curr = table[i];
             while(curr){
@@ -98,7 +98,7 @@ public:
         delete[] sizes;
     }
 
-    void insert(int key){
+    void insert(int key) {
         int idx1 = hashing_1(key);
         int idx2 = hashing_2(key);
 
@@ -111,7 +111,7 @@ public:
         sizes[targetIdx]++;
     }
 
-    bool remove(int key){
+    bool remove(int key) {
         if(removeFromBucket(hashing_1(key), key)) return true;
         return removeFromBucket(hashing_2(key), key);
     }
